@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BloxyBet | The LEADING in-game ROBLOX gambling site!</title>
+  <meta name="description" content="Coinflip, Jackpot, Crash & Cases — The #1 Roblox gambling experience (play-money only)."/>
+  <link rel="icon" href="https://www.roblox.com/favicon.ico"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); font-family: 'Roboto', sans-serif; }
+    .luckiest { font-family: 'Luckiest Guy', cursive; }
+    .glow { text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d; }
+    .coin { transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+    .coin.flip { transform: rotateY(1800deg); }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-black/80 backdrop-blur-md border-b border-green-500/30 fixed w-full z-50 top-0">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+      <div class="flex items-center space-x-3">
+        <img src="https://www.roblox.com/img/logo.png" alt="Roblox" class="h-10"/>
+        <h1 class="text-3xl luckiest text-green-400 glow">BloxyBet</h1>
+      </div>
+      <div class="flex items-center space-x-6">
+        <a href="#" class="hover:text-green-400 transition">Coinflip</a>
+        <a href="#" class="hover:text-green-400 transition">Jackpot</a>
+        <a href="#" class="hover:text-green-400 transition">Crash</a>
+        <a href="#" class="hover:text-green-400 transition">Cases</a>
+        <button id="connectBtn" class="bg-green-500 hover:bg-green-600 px-6 py-2 rounded-full font-bold">
+          Connect Roblox
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-24 pb-16 text-center">
+    <h1 class="text-6xl md:text-8xl luckiest text-green-400 glow mb-4">
+      BLOXYBET
+    </h1>
+    <p class="text-2xl md:text-4xl mb-8">The #1 Roblox In-Game Gambling Experience</p>
+    <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
+      Coinflip • Jackpot • Crash • Cases • Upgrader<br>
+      <span class="text-green-400 font-bold">100% Play-Money • No Robux • Pure Fun</span>
+    </p>
+    <div class="flex justify-center space-x-6">
+      <button class="bg-green-500 hover:bg-green-600 px-10 py-5 rounded-xl text-2xl font-bold shadow-lg transform hover:scale-105 transition">
+        Play Now (Free)
+      </button>
+    </div>
+  </section>
+
+  <!-- Balance Display (Fake) -->
+  <div class="max-w-4xl mx-auto px-4 my-12">
+    <div class="bg-black/60 backdrop-blur border border-green-500/50 rounded-2xl p-8 text-center">
+      <p class="text-gray-400">Your Balance</p>
+      <p id="balance" class="text-6xl luckiest text-green-400 glow">50,000 Coins</p>
+      <button onclick="addCoins()" class="mt-4 text-yellow-400 underline">Claim Daily 10k Bonus</button>
+    </div>
+  </div>
+
+  <!-- Quick Games Grid -->
+  <section class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 my-20">
+    <div class="bg-gradient-to-br from-purple-900 to-black rounded-2xl p-8 text-center hover:transform hover:scale-105 transition border border-purple-500">
+      <h3 class="text-3xl luckiest text-purple-400 mb-4">Coinflip</h3>
+      <div id="coin" class="coin w-32 h-32 mx-auto bg-yellow-500 rounded-full flex items-center justify-center text-6xl font-bold">H</div>
+      <button onclick="flip()" class="mt-6 bg-purple-600 hover:bg-purple-700 px-8 py-3 rounded-full font-bold">Flip 5,000</button>
+    </div>
+
+    <div class="bg-gradient-to-br from-red-900 to-black rounded-2xl p-8 text-center hover:scale-105 transition border border-red-500">
+      <h3 class="text-3xl luckiest text-red-400 mb-4">Jackpot</h3>
+      <p class="text-5xl luckiest text-yellow-400">127,420</p>
+      <p class="text-gray-300">Coins in pot</p>
+      <button class="mt-4 bg-red-600 hover:bg-red-700 px-8 py-3 rounded-full font-bold">Add 1,000</button>
+    </div>
+
+    <div class="bg-gradient-to-br from-blue-900 to-black rounded-2xl p-8 text-center hover:scale-105 transition border border-blue-500">
+      <h3 class="text-3xl luckiest text-blue-400 mb-4">Crash</h3>
+      <p class="text-6xl font-bold" id="multiplier">1.00x</p>
+      <button class="mt-4 bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-bold">Bet 2,000</button>
+    </div>
+
+    <div class="bg-gradient-to-br from-pink-900 to-black rounded-2xl p-8 text-center hover:scale-105 transition border border-pink-500">
+      <h3 class="text-3xl luckiest text-pink-400 mb-4">Cases</h3>
+      <p class="text-2xl">Open Dominus Case</p>
+      <button class="mt-4 bg-pink-600 hover:bg-pink-700 px-8 py-3 rounded-full font-bold">Open for 10k</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black/80 py-12 text-center border-t border-green-500/30">
+    <p class="text-3xl luckiest text-green-400 glow mb-4">BloxyBet</p>
+    <p class="text-gray-400">This is a parody/fan site • No real Robux or money involved • For entertainment only</p>
+    <p class="text-sm text-gray-500 mt-4">© 2025 BloxyBet • Made with 💚 for the Roblox community</p>
+  </footer>
+
+  <script>
+    let coins = 50000;
+    document.getElementById("balance").innerText = coins.toLocaleString() + " Coins";
+
+    function addCoins() {
+      coins += 10000;
+      document.getElementById("balance").innerText = coins.toLocaleString() + " Coins";
+      alert("🎉 Daily bonus claimed! +10,000 coins");
+    }
+
+    function flip() {
+      const coin = document.getElementById("coin");
+      coin.classList.add("flip");
+      setTimeout(() => {
+        const won = Math.random() < 0.5;
+        coin.innerText = won ? "H" : "T";
+        coin.style.backgroundColor = won ? "#22c55e" : "#ef4444";
+        coins += won ? 5000 : -5000;
+        document.getElementById("balance").innerText = coins.toLocaleString() + " Coins";
+        coin.classList.remove("flip");
+      }, 600);
+    }
+
+    // Fake crash multiplier
+    let mult = 1.00;
+    setInterval(() => {
+      if (Math.random() < 0.1) {
+        document.getElementById("multiplier").innerText = "CRASHED!";
+        document.getElementById("multiplier").style.color = "#ef4444";
+      } else {
+        mult += 0.05;
+        document.getElementById("multiplier").innerText = mult.toFixed(2) + "x";
+      }
+    }, 800);
+  </script>
+</body>
+</html>
